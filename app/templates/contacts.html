@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Контакты
+{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary mb-4">Наши контакты</h1>
+                <p class="lead text-muted">Свяжитесь с нами удобным для вас способом</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="bg-primary text-white rounded-circle p-3 mx-auto mb-3" style="width: 80px;">
+                                <i class="fas fa-envelope fa-2x"></i>
+                            </div>
+                            <h5>Email</h5>
+                            <a href="mailto:kochiyan.karen@mail.ru" class="text-decoration-none text-muted">
+                                kochiyan.karen@mail.ru
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="bg-success text-white rounded-circle p-3 mx-auto mb-3" style="width: 80px;">
+                                <i class="fas fa-phone fa-2x"></i>
+                            </div>
+                            <h5>Телефон</h5>
+                            <a href="tel:+79824960167" class="text-decoration-none text-muted">
+                                +7 (982) 496-01-67
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm text-center h-100">
+                        <div class="card-body p-4">
+                            <div class="bg-info text-white rounded-circle p-3 mx-auto mb-3" style="width: 80px;">
+                                <i class="fab fa-telegram fa-2x"></i>
+                            </div>
+                            <h5>Telegram</h5>
+                            <a href="https://t.me/loliko0_0" target="_blank" class="text-decoration-none text-muted">
+                                @loliko0_0
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <div class="bg-light rounded-3 p-4">
+                    <h4 class="text-primary mb-3">📅 Время работы</h4>
+                    <p class="mb-2"><strong>Понедельник - Пятница:</strong> 9:00 - 18:00</p>
+                    <p class="mb-0"><strong>Суббота - Воскресенье:</strong> 10:00 - 16:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Главная - Онлайн магазин
+{% endblock %}
+
+{% block body %}
+<!-- Hero Section -->
+<div class="bg-primary bg-gradient text-white py-5">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Добро пожаловать в наш магазин</h1>
+                <p class="lead mb-4">Откройте для себя лучшие товары по доступным ценам с быстрой доставкой</p>
+                <a href="#products" class="btn btn-light btn-lg px-5 py-3 fw-semibold">
+                    Начать покупки
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="display-1"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Products Section -->
+<div class="container py-5" id="products">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold text-primary">Наши товары</h2>
+        <p class="lead text-muted">Выберите то, что вам нужно</p>
+    </div>
+
+    {% if data %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for el in data %}
+        <div class="col">
+            <div class="card h-100 border-0 shadow-sm product-card">
+                <div class="card-header bg-transparent border-0 pt-4">
+                    <span class="badge bg-success position-absolute top-0 start-0 m-3">В наличии</span>
+                    <h5 class="card-title fw-bold text-center">{{ el.title }}</h5>
+                </div>
+                <div class="card-body text-center d-flex flex-column">
+                    <div class="my-3">
+                        <span class="display-6 fw-bold text-primary">{{ el.price }}</span>
+                        <span class="text-muted"> рублей</span>
+                    </div>
+                    <p class="card-text text-muted flex-grow-1">{{ el.description }}</p>
+                    <div class="mt-auto">
+                        <a href="/buy/{{ el.id }}" class="btn btn-primary btn-lg w-100 py-3">
+                            Купить сейчас
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <div class="col-12">
+            <h3 class="text-muted">Товаров пока нет</h3>
+            <p class="text-muted mb-4">Скоро здесь появятся amazing товары!</p>
+            <a href="/create" class="btn btn-primary btn-lg">➕ Добавить первый товар</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Features Section -->
+<div class="bg-light py-5 mt-5">
+    <div class="container">
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="bg-primary text-white rounded-circle p-3 mx-auto mb-3" style="width: 80px;">
+                        <i class="fas fa-shipping-fast fa-2x"></i>
+                    </div>
+                    <h5>Быстрая доставка</h5>
+                    <p class="text-muted mb-0">Доставляем заказы за 1-2 дня</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="bg-success text-white rounded-circle p-3 mx-auto mb-3" style="width: 80px;">
+                        <i class="fas fa-shield-alt fa-2x"></i>
+                    </div>
+                    <h5>Безопасная оплата</h5>
+                    <p class="text-muted mb-0">Все платежи защищены</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4">
+                    <div class="bg-warning text-white rounded-circle p-3 mx-auto mb-3" style="width: 80px;">
+                        <i class="fas fa-headset fa-2x"></i>
+                    </div>
+                    <h5>Поддержка 24/7</h5>
+                    <p class="text-muted mb-0">Всегда готовы помочь</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+}
+</style>
+{% endblock %}
